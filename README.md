@@ -1,20 +1,23 @@
-# Collecte de données OpenFoodFacts et classification d'images avec ResNet-18
+# Clone → Adapt → Create : collecte OpenFoodFacts et classification d'images (cours BIDABI)
 
-> Projet du cours BIDABI (Master BIDABI, Université Sorbonne Paris Nord).
+> Dépôt de travail du cours **Big Data and Business Intelligence** (Master BIDABI, Université Sorbonne Paris Nord), mené par **Awatif Bechir Youssouf** à partir du projet modèle de l'enseignant.
 
-## Contexte
+## Le code de départ (modèle du cours)
 
-Travail réalisé dans le cadre du cours **Big Data and Business Intelligence** du Master BIDABI (Université Sorbonne Paris Nord), autour de l'exercice « Clone → Adapt → Create » : reprendre un projet open source, l'adapter, constituer un jeu de données d'images, puis l'intégrer à un pipeline de machine learning.
-
-## Ce que contient le dépôt
+Le dépôt part du projet modèle fourni par l'enseignant, M. El-Nouty (dépôt « Clone → Adapt → Create »). Les scripts de `src/` en viennent et ne sont pas présentés ici comme une création personnelle :
 
 | Fichier | Rôle |
 |---|---|
-| `src/data_loader.py` | Collecte de produits depuis l'API **OpenFoodFacts** : session HTTP avec nouvelles tentatives automatiques (5 essais, délai croissant), pagination, filtrage des produits valides (identifiant, nom, catégories et image disponible), export CSV. Catégorie par défaut : `champagnes`, objectif de 180 produits |
-| `src/asyscrapper.py` | Version **asynchrone** de la collecte (`asyncio`, `aiohttp`) : requêtes API et téléchargements d'images en parallèle (10 simultanés au maximum pour chacun). Catégorie par défaut : `sugar`, objectif de 180 produits |
-| `src/classificator.py` | Classification d'images par **fine-tuning complet de ResNet-18** (poids ImageNet) : tête de classification avec dropout de 0,4, augmentations de données, MixUp, optimiseur Adam, planificateur cosinus sur 20 époques, séparation 60 % / 20 % / 20 % en entraînement, validation et test |
+| `src/data_loader.py` | Collecte de produits depuis l'API **OpenFoodFacts** (nouvelles tentatives automatiques, pagination, filtrage des produits valides, export CSV) |
+| `src/asyscrapper.py` | Version **asynchrone** de la collecte (`asyncio`, `aiohttp`), requêtes et téléchargements d'images en parallèle |
+| `src/classificator.py` | Classification d'images par **fine-tuning complet de ResNet-18** (poids ImageNet, MixUp, évaluation avec matrice de confusion, courbes ROC, t-SNE et UMAP) |
 
-Le script de classification produit une évaluation étendue : rapport de classification, matrice de confusion, courbes ROC, projections **t-SNE** et **UMAP** (facultative) et repérage des échantillons les plus difficiles. Il attend un dossier d'images rangées par classe (`ImageFolder`), indiqué par la constante `DATA_DIR` (par défaut `./Flipkart/Sorted/`).
+## Ma contribution
+
+- ajout du fichier `requirements.txt` (dépendances du projet) ;
+- constitution du jeu de données initial (`data/data.csv`).
+
+La version la plus complète de mon travail sur ce sujet (environnement Python 3.12, plusieurs catégories de produits, versionnement DVC du dataset et du modèle) est dans le dépôt [`bidabi-clone-alone`](https://github.com/awatifbechir14-blip/bidabi-clone-alone).
 
 ## Lancer le code
 
@@ -27,4 +30,4 @@ python src/classificator.py   # entraînement et évaluation de ResNet-18
 
 ## Outils
 
-`Python` · `PyTorch` · `torchvision` · `scikit-learn` · `matplotlib` · `seaborn` · `requests` · `aiohttp` · `asyncio`
+`Python` · `PyTorch` · `torchvision` · `scikit-learn` · `matplotlib` · `seaborn` · `requests` · `aiohttp`
